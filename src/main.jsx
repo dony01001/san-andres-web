@@ -1744,8 +1744,8 @@ function V2NaturalOrganic({ tweaks }) {
         .v2-ag-banner .v2-bf-terms-link { color: #f6f0e6; }
         .v2-ag-banner .v2-bf-terms { color: rgba(246,240,230,.9); }
         .v2-ag-cta:focus-visible, .v2-ag-banner button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-        .v2-ag-garland { position: relative; z-index: 19; height: 34px; margin-bottom: -34px; pointer-events: none; overflow: hidden; }
-        .v2-ag-garland svg { display: block; width: 100%; height: 34px; }
+        .v2-ag-garland { position: relative; z-index: 19; height: 34px; margin-bottom: -34px; pointer-events: none;
+          background: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="480" height="34" viewBox="0 0 480 34"%3E%3Cpath d="M0 6 Q120 34 240 6 Q360 34 480 6" fill="none" stroke="%235e6f55" stroke-width="2"/%3E%3Ccircle cx="60" cy="23" r="6" fill="%23c97e5d"/%3E%3Ccircle cx="180" cy="23" r="6" fill="%23e0a487"/%3E%3Ccircle cx="300" cy="23" r="6" fill="%235e6f55"/%3E%3Ccircle cx="420" cy="23" r="6" fill="%23e0a487"/%3E%3C/svg%3E') repeat-x center top / auto 34px; }
         .v2-ag-promo {
           position: relative; z-index: 1; margin: 0 0 40px; padding: 28px;
           border-radius: 24px; background: rgba(255,255,255,.08); border: 1px solid rgba(224,164,135,.45);
@@ -1761,8 +1761,7 @@ function V2NaturalOrganic({ tweaks }) {
         .v2-ag-vig { display: block; margin-top: 10px; font-size: 12px; color: rgba(246,240,230,.75); }
         @media (max-width: 720px) {
           .v2-ag-banner { padding: 10px 48px 10px 16px; font-size: 13px; gap: 8px; }
-          .v2-ag-garland { height: 24px; margin-bottom: -24px; }
-          .v2-ag-garland svg { height: 24px; }
+          .v2-ag-garland { height: 26px; margin-bottom: -26px; background-size: auto 26px; }
           .v2-ag-promo { padding: 20px 16px; margin-bottom: 28px; border-radius: 18px; }
           .v2-ag-promo h3 { font-size: 22px; }
           .v2-ag-steps { grid-template-columns: 1fr; }
@@ -2393,12 +2392,7 @@ function V2AguinaldoBanner() {
         {showTerms && <p className="v2-bf-terms">{PROMO_AGUINALDO_TERMINOS}</p>}
         <button type="button" className="v2-bf-close" onClick={close} aria-label="Cerrar promoción">×</button>
       </div>
-      <div className="v2-ag-garland" aria-hidden="true">
-        <svg viewBox="0 0 1440 34" preserveAspectRatio="xMidYMin slice">
-          <path d="M0 2 Q 120 38 240 10 T 480 10 T 720 10 T 960 10 T 1200 10 T 1440 2" fill="none" stroke="#5e6f55" strokeWidth="2" />
-          <circle cx="60" cy="18" r="6" fill="#c97e5d" /><circle cx="180" cy="26" r="6" fill="#e0a487" /><circle cx="300" cy="16" r="6" fill="#5e6f55" /><circle cx="420" cy="22" r="6" fill="#c97e5d" /><circle cx="540" cy="20" r="6" fill="#e0a487" /><circle cx="660" cy="18" r="6" fill="#5e6f55" /><circle cx="780" cy="20" r="6" fill="#c97e5d" /><circle cx="900" cy="22" r="6" fill="#e0a487" /><circle cx="1020" cy="18" r="6" fill="#5e6f55" /><circle cx="1140" cy="20" r="6" fill="#c97e5d" /><circle cx="1260" cy="22" r="6" fill="#e0a487" /><circle cx="1380" cy="18" r="6" fill="#5e6f55" />
-        </svg>
-      </div>
+      <div className="v2-ag-garland" aria-hidden="true" />
     </React.Fragment>
   );
 }
