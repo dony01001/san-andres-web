@@ -112,6 +112,11 @@ Eventos en `src/main.jsx` vía helper `trackConv()` (manda a GA4 siempre, y a Go
 - **Regla para el vendedor (validar un cupón):** el código debe existir en **Brevo, lista #3**, con el **mismo nombre y WhatsApp** que dice el cliente, y el cliente debe escribir **desde ese WhatsApp**. Si no coincide, no aplica.
 - **Después del 30 de noviembre de 2026:** quitar el form oculto `cupon-buenfin` de `index.html` (y si se quiere, el modal/banner y las funciones `cupon-codigo`/`submission-created`).
 
+### Promo diciembre 2026 "Aparta con tu aguinaldo" (en `main`)
+- Barra verde con cuenta regresiva + guirnalda (`V2AguinaldoBanner`) y bloque `#aguinaldo` dentro de la tarjeta de lotes. Fechas en `PROMO_AGUINALDO` al inicio de `src/main.jsx`; se muestra solo del 1 al 31 dic 2026 (CDMX) y se oculta sola el 1 de enero.
+- Oferta: apartado $20,000 (se descuenta del enganche), resto del enganche en 2 partes (feb y mar 2027), 12 MSI desde abril. Todos los lotes disponibles. Términos en `PROMO_AGUINALDO_TERMINOS`.
+- Clics de WhatsApp: `source: aguinaldo_banner` y `aguinaldo_bloque`.
+
 ### 🟡 PENDIENTE (jun-2026): pegar labels de conversión de Google Ads
 Crear 2 acciones de conversión en Google Ads (Objetivos → Conversiones → Nueva acción, origen Sitio web) y pegar los labels en `ADS_CONV` al inicio de `src/main.jsx`:
 ```js
