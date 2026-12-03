@@ -36,6 +36,18 @@ const PROMO_BUENFIN = {
 };
 const promoBuenFinActiva = (now = Date.now()) => now >= PROMO_BUENFIN.inicio && now <= PROMO_BUENFIN.fin;
 const PROMO_TERMINOS = 'Cupón Buen Fin San Andrés. Descuento de $30,000 MXN sobre el precio de lista de un lote de Calle Rancho Soyola (últimos lotes o nueva preventa) de Residencial San Andrés. Vigencia del 1 al 30 de noviembre de 2026, sujeto a disponibilidad de lotes. Para hacerlo válido, el enganche debe pagarse dentro de la vigencia. Aplica con el plan de 30% de enganche y 12 mensualidades sin intereses, o con pago de contado. Un cupón por lote. Cupón personal e intransferible: se obtiene registrándose en sanandresresidencial.com y solo es válido para la persona registrada con ese código. No acumulable con otras promociones, descuentos o negociaciones. No aplica en ventas realizadas a través de brokers o intermediarios externos. El cupón se respeta solo si a más tardar el 30 de noviembre de 2026 a las 23:59 (hora del centro de México) está pagado el enganche completo del 30% o el pago total de contado; un apartado o anticipo menor no conserva el cupón. La persona registrada debe ser titular o cotitular del contrato y declarar por escrito al firmar que no participa ningún asesor, broker o intermediario. No aplica a lotes apartados, negociados o contratados antes del 1 de noviembre de 2026. El descuento no es canjeable por dinero ni reembolsable; si el contrato se cancela, el descuento se pierde, y si el lote se cede o traspasa antes de liquidarse, el nuevo titular paga el precio sin descuento. Términos actualizados el 6 de noviembre de 2026; si un anuncio, mensaje o captura de pantalla dice algo distinto, valen estos términos. Precio de lista vigente a noviembre de 2026: $3,300 MXN por m² en últimos lotes y $3,500 MXN por m² en nueva preventa, sujeto a cambio sin previo aviso fuera de la vigencia de la promoción. No incluye gastos notariales, impuestos ni derechos de escrituración. Informes: WhatsApp 775 161 2654.';
+// === Promo diciembre 2026: "Aparta con tu aguinaldo" (cambiar fechas aquí) ===
+// Barra superior, guirnalda y bloque de la promo solo se muestran entre inicio y fin
+// (hora de Ciudad de México, UTC-6). El 1 de enero de 2027 todo se oculta solo.
+const PROMO_AGUINALDO = {
+  inicio: new Date('2026-12-01T00:00:00-06:00').getTime(),
+  fin: new Date('2026-12-31T23:59:59-06:00').getTime(),
+  apartado: '20,000',
+};
+const promoAguinaldoActiva = (now = Date.now()) => now >= PROMO_AGUINALDO.inicio && now <= PROMO_AGUINALDO.fin;
+const PROMO_AGUINALDO_TERMINOS = 'Promoción "Aparta con tu aguinaldo" de Residencial San Andrés. Válida para apartados realizados del 1 al 31 de diciembre de 2026 (hora del centro de México), en todos los lotes disponibles y sujeta a disponibilidad. El apartado es de $20,000 MXN y se descuenta del enganche del 30%. El resto del enganche se paga en dos partes iguales en febrero y marzo de 2027, y las 12 mensualidades sin intereses inician en abril de 2027. El precio del lote no cambia. Se firma un contrato de apartado con las fechas de pago. Si el enganche no se completa en la fecha pactada, hay una prórroga de 15 días; si aun así no se completa, el apartado se cancela, se devuelven $15,000 MXN y se retienen $5,000 MXN por gastos administrativos. No incluye gastos notariales, impuestos ni derechos de escrituración. Informes: WhatsApp 775 161 2654.';
+const WA_AGUINALDO_URL = `https://wa.me/527751612654?text=${encodeURIComponent('Hola, quiero información para apartar mi terreno con mi aguinaldo 🎄')}`;
+
 // Mensaje pre-llenado unificado para todos los links de WhatsApp.
 const WA_MSG = 'Hola, me interesa un lote en San Andrés, ¿me pasan precios y planes de pago?';
 const WA_URL = `https://wa.me/527751612654?text=${encodeURIComponent(WA_MSG)}`;
@@ -791,6 +803,7 @@ function V2NaturalOrganic({ tweaks }) {
   // Promo Buen Fin: se re-evalúa cada 30 s para ocultarse sola al terminar la vigencia.
   const promoNow = useNow(30000);
   const promoActiva = promoBuenFinActiva(promoNow);
+  const promoAguinaldo = promoAguinaldoActiva(promoNow);
   const [cuponOpen, setCuponOpen] = React.useState(false);
   React.useEffect(() => { guardarUtmSource(); }, []);
   // Link directo al cupón: sanandresresidencial.com/#cupon
@@ -1716,6 +1729,45 @@ function V2NaturalOrganic({ tweaks }) {
           .v2-bf-close { top: 6px; right: 6px; width: 32px; height: 32px; font-size: 18px; }
         }
 
+        /* PROMO DICIEMBRE "Aparta con tu aguinaldo": barra verde + guirnalda + bloque en lotes.
+           Contraste: crema #f6f0e6 sobre #5e6f55 = 5.3:1; #2d2a26 sobre #e0a487 = 7.4:1. */
+        .v2-ag-banner {
+          position: relative; z-index: 20; background: #5e6f55; color: #f6f0e6;
+          padding: 12px 56px 12px 24px; display: flex; align-items: center; justify-content: center;
+          gap: 8px 22px; flex-wrap: wrap; text-align: center; font-family: var(--sans); font-size: 15px;
+        }
+        .v2-ag-banner strong { font-weight: 800; }
+        .v2-ag-count { display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+        .v2-ag-count b { background: rgba(246,240,230,.16); border-radius: 8px; padding: 4px 9px; font-size: 14px; letter-spacing: 0; text-transform: none; }
+        .v2-ag-cta { color: #2d2a26; background: #e0a487; font-weight: 800; text-decoration: none; padding: 8px 16px; border-radius: 100px; }
+        .v2-ag-cta:hover { background: #f6f0e6; }
+        .v2-ag-banner .v2-bf-terms-link { color: #f6f0e6; }
+        .v2-ag-banner .v2-bf-terms { color: rgba(246,240,230,.9); }
+        .v2-ag-cta:focus-visible, .v2-ag-banner button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+        .v2-ag-garland { position: relative; z-index: 19; height: 34px; margin-bottom: -34px; pointer-events: none; overflow: hidden; }
+        .v2-ag-garland svg { display: block; width: 100%; height: 34px; }
+        .v2-ag-promo {
+          position: relative; z-index: 1; margin: 0 0 40px; padding: 28px;
+          border-radius: 24px; background: rgba(255,255,255,.08); border: 1px solid rgba(224,164,135,.45);
+        }
+        .v2-ag-promo h3 { font-family: var(--serif); font-weight: 400; font-size: 28px; line-height: 1.2; color: var(--cream); margin: 14px 0 10px; }
+        .v2-ag-promo h3 em { font-style: italic; color: var(--terracota-soft); }
+        .v2-ag-promo > p { margin: 0 0 16px; font-size: 15px; line-height: 1.5; color: rgba(246,240,230,.9); max-width: 620px; }
+        .v2-ag-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 640px; }
+        .v2-ag-steps div { background: rgba(246,240,230,.1); border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; }
+        .v2-ag-steps small { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--terracota-soft); }
+        .v2-ag-steps strong { font-family: var(--serif); font-weight: 400; font-size: 24px; color: var(--cream); }
+        .v2-ag-steps span { font-size: 13px; color: rgba(246,240,230,.8); }
+        .v2-ag-vig { display: block; margin-top: 10px; font-size: 12px; color: rgba(246,240,230,.75); }
+        @media (max-width: 720px) {
+          .v2-ag-banner { padding: 10px 48px 10px 16px; font-size: 13px; gap: 8px; }
+          .v2-ag-garland { height: 24px; margin-bottom: -24px; }
+          .v2-ag-garland svg { height: 24px; }
+          .v2-ag-promo { padding: 20px 16px; margin-bottom: 28px; border-radius: 18px; }
+          .v2-ag-promo h3 { font-size: 22px; }
+          .v2-ag-steps { grid-template-columns: 1fr; }
+        }
+
         /* NUEVA PREVENTA Calle Rancho Soyola (dentro de la tarjeta de lotes) */
         .v2-preventa {
           position: relative; z-index: 1; margin: 0 0 40px; padding: 28px;
@@ -1761,6 +1813,7 @@ function V2NaturalOrganic({ tweaks }) {
       `}</style>
 
       {promoActiva && <V2BuenFinBanner onCupon={() => setCuponOpen(true)} />}
+      {promoAguinaldo && <V2AguinaldoBanner />}
 
       <div style={{ position: 'relative' }} data-comment-anchor="018848739f-div-650-7">
       {typeof V2TopoParallax === 'function' && showTopo &&
@@ -1936,6 +1989,20 @@ function V2NaturalOrganic({ tweaks }) {
               </button>
             )}
           </div>
+          {promoAguinaldo && (
+            <div className="v2-ag-promo" id="aguinaldo">
+              <span className="v2-preventa-tag">Promoción de diciembre</span>
+              <h3>Aparta tu terreno <em>con tu aguinaldo</em></h3>
+              <p>Paga ${PROMO_AGUINALDO.apartado} en diciembre y no vuelves a pagar hasta febrero. Mismo precio, mismo plan de 30% de enganche + 12 meses sin intereses.</p>
+              <div className="v2-ag-steps">
+                <div><small>Diciembre</small><strong>${PROMO_AGUINALDO.apartado}</strong><span>Apartas tu lote</span></div>
+                <div><small>Febrero y marzo</small><strong>Enganche</strong><span>En dos partes iguales</span></div>
+                <div><small>Desde abril</small><strong>12 MSI</strong><span>Sin intereses</span></div>
+              </div>
+              <a href={WA_AGUINALDO_URL} target="_blank" rel="noopener noreferrer" className="v2-btn v2-btn-primary v2-preventa-btn" onClick={() => trackConv('whatsapp_click', { source: 'aguinaldo_bloque' })}>Quiero apartar por WhatsApp →</a>
+              <small className="v2-ag-vig">Válido del 1 al 31 de diciembre de 2026.</small>
+            </div>
+          )}
           {(() => {
             const [planoOpen, setPlanoOpen] = React.useState(false);
             return (
@@ -2290,6 +2357,49 @@ function V2BuenFinBanner({ onCupon }) {
       {showTerms && <p className="v2-bf-terms">{PROMO_TERMINOS}</p>}
       <button type="button" className="v2-bf-close" onClick={close} aria-label="Cerrar promoción">×</button>
     </div>
+  );
+}
+
+function V2AguinaldoBanner() {
+  const DISMISS_KEY = 'sa_ag_banner_cerrado';
+  const [closed, setClosed] = React.useState(() => {
+    try { return sessionStorage.getItem(DISMISS_KEY) === '1'; } catch { return false; }
+  });
+  const [showTerms, setShowTerms] = React.useState(false);
+  const now = useNow(1000);
+  if (closed || !promoAguinaldoActiva(now)) return null;
+
+  const diff = Math.max(0, PROMO_AGUINALDO.fin - now);
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor(diff / 3600000) % 24;
+  const m = Math.floor(diff / 60000) % 60;
+  const pad = v => String(v).padStart(2, '0');
+  const close = () => {
+    setClosed(true);
+    try { sessionStorage.setItem(DISMISS_KEY, '1'); } catch {}
+  };
+
+  return (
+    <React.Fragment>
+      <div className="v2-ag-banner" role="region" aria-label="Promoción de diciembre">
+        <span><strong>Aparta con tu aguinaldo:</strong> ${PROMO_AGUINALDO.apartado} hoy y tu siguiente pago hasta febrero</span>
+        <span className="v2-ag-count" aria-label={`Termina en ${d} días ${h} horas ${m} minutos`}>
+          Termina en <b>{d} días</b><b>{pad(h)} h</b><b>{pad(m)} min</b>
+        </span>
+        <a href={WA_AGUINALDO_URL} target="_blank" rel="noopener noreferrer" className="v2-ag-cta" onClick={() => trackConv('whatsapp_click', { source: 'aguinaldo_banner' })}>Quiero apartar →</a>
+        <button type="button" className="v2-bf-terms-link" onClick={() => setShowTerms(v => !v)} aria-expanded={showTerms}>
+          {showTerms ? 'Ocultar términos' : 'Ver términos'}
+        </button>
+        {showTerms && <p className="v2-bf-terms">{PROMO_AGUINALDO_TERMINOS}</p>}
+        <button type="button" className="v2-bf-close" onClick={close} aria-label="Cerrar promoción">×</button>
+      </div>
+      <div className="v2-ag-garland" aria-hidden="true">
+        <svg viewBox="0 0 1440 34" preserveAspectRatio="xMidYMin slice">
+          <path d="M0 2 Q 120 38 240 10 T 480 10 T 720 10 T 960 10 T 1200 10 T 1440 2" fill="none" stroke="#5e6f55" strokeWidth="2" />
+          <circle cx="60" cy="18" r="6" fill="#c97e5d" /><circle cx="180" cy="26" r="6" fill="#e0a487" /><circle cx="300" cy="16" r="6" fill="#5e6f55" /><circle cx="420" cy="22" r="6" fill="#c97e5d" /><circle cx="540" cy="20" r="6" fill="#e0a487" /><circle cx="660" cy="18" r="6" fill="#5e6f55" /><circle cx="780" cy="20" r="6" fill="#c97e5d" /><circle cx="900" cy="22" r="6" fill="#e0a487" /><circle cx="1020" cy="18" r="6" fill="#5e6f55" /><circle cx="1140" cy="20" r="6" fill="#c97e5d" /><circle cx="1260" cy="22" r="6" fill="#e0a487" /><circle cx="1380" cy="18" r="6" fill="#5e6f55" />
+        </svg>
+      </div>
+    </React.Fragment>
   );
 }
 
